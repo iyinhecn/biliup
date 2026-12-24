@@ -1,0 +1,25 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--biliup-radius-sm);
+  background: var(--biliup-accent-soft);
+  color: var(--biliup-accent);
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: var(--biliup-type-section);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--biliup-text-primary);
+  vertical-align: bottom;
+}

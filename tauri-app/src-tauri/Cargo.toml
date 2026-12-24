@@ -1,0 +1,67 @@
+[package]
+name = "biliup-desktop"
+version = "1.5.1"
+description = "biliup desktop app"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "biliup_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+biliup-cli = { path = "../../crates/biliup-cli", default-features = false }
+dunce = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["io-util", "net", "sync", "time"] }
+tracing = "0.1"
+
+# 桌面平台（Windows / Linux / macOS）保持完整多机 Fleet 能力；
+# 移动端（Android / iOS）作为单机版关闭 fleet-net，避免暴露本地 relay、
+# 避免 Android ndk_context 未初始化与 iOS SystemConfiguration 链接问题，并缩减原生库体积。
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+biliup-cli = { path = "../../crates/biliup-cli", features = ["fleet-net"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "2"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = { version = "0.22", default-features = false }
+rustls-platform-verifier = "0.7"
+
+[target.'cfg(windows)'.dependencies]
+windows-registry = "0.6"
+
+[workspace]
+# 这个空的 workspace 表告诉 Cargo，此 crate 是一个独立的 workspace，不要再向上查找了
+
+# 与根 workspace 的 release 配置一致（独立 workspace 不继承根 profile）
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.release.package.ring]
+opt-level = 3
+
+[profile.release.package.libsqlite3-sys]
+opt-level = 3
+
+[profile.release.package.brotli-decompressor]
+opt-level = 3
+
+[profile.release.package.flate2]
+opt-level = 3
+
+[profile.release.package.danmaku-factory]
+opt-level = 3

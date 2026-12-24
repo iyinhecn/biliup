@@ -1,0 +1,163 @@
+/* 控制台首页的系统状态卡片。与概览条、事件卡片同一套底色 / 边框 / 阴影。 */
+
+.panel {
+  container-type: inline-size;
+  margin-bottom: 28px;
+}
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.label {
+  font-size: var(--biliup-type-ui);
+  font-weight: 600;
+  color: var(--biliup-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.note {
+  font-size: var(--biliup-type-caption);
+  color: var(--biliup-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.notice {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: var(--biliup-radius-md);
+  background: var(--biliup-status-warn-bg);
+  color: var(--biliup-status-warn);
+  font-size: var(--biliup-type-ui);
+  border: 1px solid rgba(var(--biliup-status-warn-rgb), 0.28);
+  overflow-wrap: anywhere;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 16px 12px;
+  background: var(--biliup-bg-surface);
+  border: 1px solid var(--biliup-border-subtle);
+  border-radius: var(--biliup-radius-lg);
+  box-shadow: var(--biliup-shadow-sm);
+}
+.tileHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.tileTitle {
+  font-size: var(--biliup-type-ui);
+  font-weight: 600;
+  color: var(--biliup-text-secondary);
+  flex-shrink: 0;
+}
+.tileMeta {
+  min-width: 0;
+  font-size: var(--biliup-type-caption);
+  color: var(--biliup-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  justify-content: flex-end;
+}
+.path {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.tileValue {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--biliup-text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tileBody {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.tileFoot {
+  font-size: var(--biliup-type-caption);
+  color: var(--biliup-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bar {
+  width: 100%;
+}
+.placeholder {
+  color: var(--biliup-text-disabled);
+  user-select: none;
+}
+.net {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 4px 12px;
+  font-size: 18px;
+}
+.diskValue {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  small {
+    font-size: var(--biliup-type-micro);
+    font-weight: 400;
+    color: var(--biliup-text-tertiary);
+  }
+}
+.diskRates {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: var(--biliup-type-micro);
+  line-height: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.rx {
+  color: var(--biliup-status-info);
+}
+.tx {
+  color: var(--biliup-status-ok);
+}
+
+@container (max-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 360px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .head {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

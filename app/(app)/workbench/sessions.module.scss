@@ -1,0 +1,266 @@
+/* 媒体库的列表视图、录制分段与场次管理操作。 */
+.replayLink {
+  color: var(--biliup-accent);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--biliup-duration-fast) var(--biliup-ease-standard);
+}
+.replayLink:hover {
+  color: var(--biliup-accent-hover);
+  text-decoration: underline;
+}
+
+.replayOff {
+  cursor: not-allowed;
+  white-space: nowrap;
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.sessionPage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sessionTitle,
+.mergeToolbar,
+.mergeSourceHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mergeToolbar {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--biliup-border-subtle);
+}
+.candidates {
+  padding: 0 16px;
+}
+.candidate {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--biliup-border-subtle);
+}
+.candidate:last-child {
+  border-bottom: 0;
+}
+.candidateBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+  overflow-wrap: anywhere;
+}
+.mergeDescription {
+  color: var(--biliup-text-secondary);
+  line-height: 1.6;
+}
+.mergeLoading {
+  padding: 30px;
+  text-align: center;
+}
+.mergeSources {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.mergeSources li {
+  padding: 10px 12px;
+  background: var(--biliup-bg-subtle);
+  border-radius: var(--biliup-radius-sm);
+  margin-top: 8px;
+}
+.mergeSourceHead strong {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.mergeGap,
+.mergeMeta {
+  font-size: var(--biliup-type-caption);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+  color: var(--biliup-text-tertiary);
+}
+.mergeGap {
+  color: var(--biliup-status-warn);
+  margin: 0 0 8px;
+}
+.members {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.members > div {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.legacyHistory {
+  border: 1px solid var(--biliup-border-subtle);
+  border-radius: var(--biliup-radius-md);
+  background: var(--biliup-bg-surface);
+}
+.legacyHistory summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: var(--biliup-type-ui);
+  color: var(--biliup-text-tertiary);
+}
+.legacyTable {
+  padding: 0 16px 12px;
+}
+.legacyFiles {
+  padding: 6px 12px;
+  font-size: var(--biliup-type-ui);
+  overflow-wrap: anywhere;
+}
+
+.recordingFiles {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 0;
+  color: var(--biliup-text-secondary);
+  font-size: var(--biliup-type-ui);
+}
+.sessionPage :global(.semi-table-row-expand>.semi-table-row-cell) {
+  background: var(--biliup-bg-canvas);
+}
+.recordingFile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--biliup-bg-surface);
+  border: 1px solid var(--biliup-border-subtle);
+  border-radius: var(--biliup-radius-md);
+}
+.recordingFile + .recordingFile {
+  margin-top: 8px;
+}
+.fileIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 44px;
+  border-radius: var(--biliup-radius-sm);
+  background: var(--biliup-accent-soft);
+  color: var(--biliup-accent);
+}
+.fileInfo {
+  flex: 1;
+  min-width: 0;
+}
+.fileInfo strong {
+  display: block;
+  font-weight: 500;
+  color: var(--biliup-text-primary);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.fileMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 5px;
+  font-size: var(--biliup-type-caption);
+  color: var(--biliup-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.fileFormat {
+  font-size: var(--biliup-type-micro);
+  letter-spacing: 0.04em;
+  border: 1px solid var(--biliup-border-subtle);
+  border-radius: var(--biliup-radius-xs);
+  background: var(--biliup-bg-subtle);
+  color: var(--biliup-text-secondary);
+  padding: 1px 5px;
+}
+.fileRecording {
+  color: var(--biliup-status-recording);
+  background: var(--biliup-status-recording-bg);
+  padding: 1px 6px;
+  border-radius: var(--biliup-radius-pill);
+  font-weight: 500;
+}
+.fileUnavailable {
+  color: var(--biliup-status-warn);
+  background: var(--biliup-status-warn-bg);
+  padding: 1px 6px;
+  border-radius: var(--biliup-radius-pill);
+  font-weight: 500;
+}
+.fileActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.danmakuPreview {
+  display: block;
+  width: 100%;
+  height: 65vh;
+  border: 0;
+}
+.fileAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--biliup-border-subtle);
+  border-radius: var(--biliup-radius-sm);
+  background: var(--biliup-bg-surface);
+  color: var(--biliup-text-primary);
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+  white-space: nowrap;
+  transition:
+    background-color var(--biliup-duration-fast) var(--biliup-ease-standard),
+    border-color var(--biliup-duration-fast) var(--biliup-ease-standard),
+    color var(--biliup-duration-fast) var(--biliup-ease-standard);
+}
+.fileAction:hover {
+  color: var(--biliup-accent);
+  background: var(--biliup-accent-soft);
+  border-color: var(--biliup-accent);
+}
+.fileAction:focus-visible {
+  outline: 2px solid var(--biliup-accent);
+  outline-offset: 2px;
+}
+.fileListStatus {
+  padding: 20px;
+  text-align: center;
+  color: var(--biliup-text-tertiary);
+}
+@media (max-width: 640px) {
+  .recordingFile {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+  }
+  .fileActions {
+    margin-left: 50px;
+  }
+  .fileInfo {
+    min-width: calc(100% - 50px);
+  }
+}

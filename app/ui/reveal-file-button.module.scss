@@ -1,0 +1,17 @@
+.root {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.remote { color: var(--biliup-text-tertiary); font-size: var(--biliup-type-micro); }
+.path {
+  max-width: min(100%, 320px);
+  overflow: hidden;
+  color: var(--biliup-text-tertiary);
+  font-size: var(--biliup-type-micro);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

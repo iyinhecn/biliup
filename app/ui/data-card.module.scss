@@ -1,0 +1,59 @@
+/* 共享页面容器与数据卡片 —— 所有控制台页面统一使用（webui-design.md §3.3 / §5.1） */
+
+.content {
+  padding: 24px 28px 48px;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* 标准内容卡片 */
+.card {
+  background: var(--biliup-bg-surface);
+  border: 1px solid var(--biliup-border-subtle);
+  border-radius: var(--biliup-radius-lg);
+  box-shadow: var(--biliup-shadow-sm);
+  overflow: hidden;
+}
+
+/* KPI 概览条 */
+.kpiStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  padding: 12px 20px;
+  margin-bottom: 24px;
+  background: var(--biliup-bg-surface);
+  border: 1px solid var(--biliup-border-subtle);
+  border-radius: var(--biliup-radius-lg);
+  box-shadow: var(--biliup-shadow-sm);
+}
+
+.kpiItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--biliup-type-ui);
+  color: var(--biliup-text-tertiary);
+}
+
+.kpiItem b {
+  font-size: var(--biliup-type-card-title);
+  font-weight: 600;
+  color: var(--biliup-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 960px) {
+  .content {
+    padding: 20px 20px 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 16px 16px 36px;
+  }
+}

@@ -1,0 +1,14 @@
+.hint {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: var(--biliup-radius-md);
+  font-size: var(--biliup-type-caption);
+  line-height: 1.6;
+  color: var(--biliup-text-secondary);
+  background: var(--biliup-bg-subtle);
+  border: 1px solid var(--biliup-border-subtle);
+}
+
+.warn {
+  color: var(--biliup-status-warn);
+}

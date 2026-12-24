@@ -1,6 +1,5 @@
 .idea
 .vscode
-.gitattributes
 *.pyc
 *.flv
 *.mp4
@@ -26,7 +25,9 @@ dist/
 build/
 cover/
 cache/
-
+.cursor/
+# Runtime clip exports in the working directory, not source modules.
+/clips/
 *.back
 bili.cookie.json
 archive.txt
@@ -34,11 +35,46 @@ archive.txt
 watch_process.pid
 biliup/**/public
 *.xml
+!tauri-app/src-tauri/mobile/**/*.xml
 !package-lock.json
 qrcode.png
 *.log
+*.tsbuildinfo
 /*.ts
 /biliup/stream-gears/
 data/
 .next
 out
+downloads/
+!/app/(app)/downloads/
+target
+_internal
+.trae/
+pnpm-lock.yaml
+cookies.json
+.augment/
+.cunzhi-memory/
+.serena/
+.cargo/*
+logs/
+!/app/(app)/runtime/logs/
+.claude/
+/public/jassub/
+/public/editor/
+/public/editor-workers/
+/resources/editor/export-runtime.js
+/app/lib/editor/core/timeline/builtin-modules.ts
+/tauri-app/src-tauri/render-tools/
+# 随包中文字体按固定 SHA-256 获取，见 crates/biliup-cli/assets/render-tools/README.txt
+/crates/biliup-cli/assets/render-tools/fonts/*.otf
+/crates/biliup-cli/assets/render-tools/fonts/*.ttf
+/renders/
+/crates/stream-gears/stream_gears/*.so
+/crates/stream-gears/stream_gears/*.pyd
+cilps/
+*.tmp
+.codex/
+
+# Local agent instructions (repository root only)
+/AGENTS.md
+/CLAUDE.md
